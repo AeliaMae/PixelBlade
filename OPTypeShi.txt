@@ -1,0 +1,105 @@
+-- LOCAL
+local player = game.Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- MAIN
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "AbilityToggleGui"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = playerGui
+
+-- FRAME
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0,100,0,50)
+frame.Position = UDim2.new(0.5,-100,0.4,0)
+frame.BackgroundColor3 = Color3.fromRGB(40,40,40)
+frame.Active = true
+frame.Draggable = true
+frame.Parent = screenGui
+
+-- TITLE
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1,-40,0,15)
+title.Position = UDim2.new(0,10,0,5)
+title.BackgroundTransparency = 1
+title.Text = "OP TYPA SHI"
+title.TextScaled = true
+title.TextColor3 = Color3.fromRGB(255,255,255)
+title.Font = Enum.Font.SourceSansBold
+title.Parent = frame
+
+-- TOGGLE BUTTON
+local toggleBtn = Instance.new("TextButton")
+toggleBtn.Size = UDim2.new(0,75,0,20)
+toggleBtn.Position = UDim2.new(0,15,0,25)
+toggleBtn.BackgroundColor3 = Color3.fromRGB(70,70,70)
+toggleBtn.TextColor3 = Color3.fromRGB(255,255,255)
+toggleBtn.Font = Enum.Font.SourceSansBold
+toggleBtn.TextScaled = true
+toggleBtn.Parent = frame
+
+-- CLOSE BUTTON
+local closeBtn = Instance.new("TextButton")
+closeBtn.Size = UDim2.new(0,15,0,15)
+closeBtn.Position = UDim2.new(1,-20,0,5)
+closeBtn.Text = "X"
+closeBtn.BackgroundColor3 = Color3.fromRGB(150,50,50)
+closeBtn.TextColor3 = Color3.fromRGB(255,255,255)
+closeBtn.Font = Enum.Font.SourceSansBold
+closeBtn.TextScaled = true
+closeBtn.Parent = frame
+
+-- TOGGLE
+-- Option: do you want it ON by default the very first time? (true/false)
+local StartEnabled = true  
+
+-- Load saved state if it exists, otherwise use StartEnabled
+local running = player:GetAttribute("AbilityToggleState")
+if running == nil then
+    running = StartEnabled
+end
+toggleBtn.Text = running and "OFF" or "ON"
+
+local function toggle()
+    running = not running
+    toggleBtn.Text = running and "OFF" or "ON"
+    -- save preference
+    player:SetAttribute("AbilityToggleState", running)
+end
+
+toggleBtn.MouseButton1Click:Connect(toggle)
+
+closeBtn.MouseButton1Click:Connect(function()
+    screenGui:Destroy()
+end)
+
+-- ABILITIES
+task.spawn(function()
+    while task.wait() do
+        if running then
+            game.ReplicatedStorage.remotes.useAbility:FireServer("ablaze")
+            game.ReplicatedStorage.remotes.useAbility:FireServer("adrenaline")
+            game.ReplicatedStorage.remotes.useAbility:FireServer("arcticWind")
+            game.ReplicatedStorage.remotes.useAbility:FireServer("berserk")
+            game.ReplicatedStorage.remotes.useAbility:FireServer("blackHole")
+            game.ReplicatedStorage.remotes.useAbility:FireServer("bloodSnowstorm")
+            game.ReplicatedStorage.remotes.useAbility:FireServer("clockwork")
+            game.ReplicatedStorage.remotes.useAbility:FireServer("constellation")
+            game.ReplicatedStorage.remotes.useAbility:FireServer("cosmicBeam")
+            game.ReplicatedStorage.remotes.useAbility:FireServer("DeathGrasp")
+            game.ReplicatedStorage.remotes.useAbility:FireServer("frozenWall")
+            game.ReplicatedStorage.remotes.useAbility:FireServer("goldenArmy")
+            game.ReplicatedStorage.remotes.useAbility:FireServer("lightning")
+            game.ReplicatedStorage.remotes.useAbility:FireServer("Oblivion")
+            game.ReplicatedStorage.remotes.useAbility:FireServer("rejuvenate")
+            game.ReplicatedStorage.remotes.useAbility:FireServer("sandTornado")
+            game.ReplicatedStorage.remotes.useAbility:FireServer("shroom")
+            game.ReplicatedStorage.remotes.useAbility:FireServer("smokebomb")
+            game.ReplicatedStorage.remotes.useAbility:FireServer("solar")
+            game.ReplicatedStorage.remotes.useAbility:FireServer("spikes")
+            game.ReplicatedStorage.remotes.useAbility:FireServer("sprint")
+            game.ReplicatedStorage.remotes.useAbility:FireServer("titan")
+            game.ReplicatedStorage.remotes.useAbility:FireServer("voidGrip")
+        end
+    end
+end)
